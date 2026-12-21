@@ -2,7 +2,7 @@
 
 A simulated stock trading web app for 10 Indian stocks. It runs entirely in the browser: there is no backend, and a mock market-data feed generates the live prices. No real money or real market data is involved.
 
-> **Status:** in early development. The project is set up, but the features below are not built yet.
+> **Status:** in development. The live prices page (`/market`) works; the other features are not built yet.
 
 ## Planned features
 
@@ -55,7 +55,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm start` | Serve the production build (run `build` first) |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Generate route types and check TypeScript |
-| `npm test` | Run tests (none written yet) |
+| `npm test` | Run tests |
 
 ## Design decisions
 
