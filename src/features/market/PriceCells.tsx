@@ -30,7 +30,10 @@ export function LtpCell({ symbol }: { symbol: StockSymbol }) {
     if (ltp === previous.current) return;
     const color = ltp > previous.current ? UP_FLASH : DOWN_FLASH;
     previous.current = ltp;
-    cellRef.current?.animate([{ backgroundColor: color }, { backgroundColor: "transparent" }], 500);
+    cellRef.current?.animate(
+      [{ backgroundColor: color }, { backgroundColor: "transparent" }],
+      500,
+    );
   }, [ltp]);
 
   return (
@@ -41,10 +44,14 @@ export function LtpCell({ symbol }: { symbol: StockSymbol }) {
 }
 
 export function ChangeCell({ symbol }: { symbol: StockSymbol }) {
-  const change = usePriceStore((s) => s.quotes[symbol].ltp - s.quotes[symbol].prevClose);
+  const change = usePriceStore(
+    (s) => s.quotes[symbol].ltp - s.quotes[symbol].prevClose,
+  );
 
   return (
-    <td className={`px-4 py-2 text-right ${changeColor(change)}`}>{formatSignedPaise(change)}</td>
+    <td className={`px-4 py-2 text-right ${changeColor(change)}`}>
+      {formatSignedPaise(change)}
+    </td>
   );
 }
 

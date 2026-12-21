@@ -37,6 +37,10 @@ export function MarketFeed() {
   }, []);
 
   useEffect(() => {
+    useFeedSettings.persist.rehydrate();
+  }, []);
+
+  useEffect(() => {
     const command: FeedCommand = { type: "setRate", ticksPerSecond };
     workerRef.current?.postMessage(command);
   }, [ticksPerSecond]);
