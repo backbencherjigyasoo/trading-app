@@ -100,5 +100,7 @@ describe("portfolioStore", () => {
     saved.set("portfolio", raw);
     const { portfolio } = await loadStores();
     expect(portfolio.getState()).toMatchObject({ balance: 100_000_000, holdings: [], orders: [] });
+    // The screen waits for this, so it must not stay false when saved data is damaged.
+    expect(portfolio.persist.hasHydrated()).toBe(true);
   });
 });

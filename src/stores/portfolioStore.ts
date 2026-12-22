@@ -4,6 +4,7 @@ import { placeOrder as executeOrder, type OrderResult } from "@/domain/placeOrde
 import { createPortfolio, type Portfolio, type Side } from "@/domain/portfolio";
 import { usePriceStore } from "@/market/priceStore";
 import type { StockSymbol } from "@/market/stocks";
+import { safeJSONStorage } from "./safeStorage";
 import { isPortfolio } from "./validatePortfolio";
 
 export const PORTFOLIO_STORAGE_KEY = "portfolio";
@@ -47,6 +48,7 @@ export const usePortfolioStore = create<PortfolioState>()(
       }),
       {
         name: PORTFOLIO_STORAGE_KEY,
+        storage: safeJSONStorage(),
         version: 1,
         skipHydration: true,
         partialize: ({ balance, holdings, orders }) => ({ balance, holdings, orders }),
