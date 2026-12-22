@@ -3,7 +3,7 @@
 import { useTicketStore } from "@/features/ticket/ticketStore";
 import type { Side } from "@/domain/portfolio";
 import type { StockSymbol } from "@/market/stocks";
-import { ChangeCell, ChangePercentCell, LtpCell } from "./PriceCells";
+import { ChangeCell, ChangePercentCell, LtpCell } from "@/components/price/PriceCells";
 
 export function MarketRow({ symbol }: { symbol: StockSymbol }) {
   const openTicket = useTicketStore((s) => s.open);

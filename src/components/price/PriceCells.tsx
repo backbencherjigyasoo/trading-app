@@ -9,17 +9,12 @@ import {
 } from "@/domain/money";
 import { usePriceStore } from "@/market/priceStore";
 import type { StockSymbol } from "@/market/stocks";
+import { toneClass } from "./tone";
 
 // Each cell subscribes to its own value, so only changed cells re-render.
 
 const UP_FLASH = "rgb(34 197 94 / 0.35)";
 const DOWN_FLASH = "rgb(239 68 68 / 0.35)";
-
-function changeColor(change: number) {
-  if (change > 0) return "text-green-700";
-  if (change < 0) return "text-red-700";
-  return "text-zinc-600";
-}
 
 const NOT_READY = "—";
 
@@ -55,7 +50,7 @@ export function ChangeCell({ symbol }: { symbol: StockSymbol }) {
   const ready = usePriceStore((s) => s.ready);
 
   return (
-    <td className={`px-4 py-2 text-right ${ready ? changeColor(change) : "text-zinc-600"}`}>
+    <td className={`px-4 py-2 text-right ${ready ? toneClass(change) : "text-zinc-600"}`}>
       {ready ? formatSignedPaise(change) : NOT_READY}
     </td>
   );
@@ -68,7 +63,7 @@ export function ChangePercentCell({ symbol }: { symbol: StockSymbol }) {
   const ready = usePriceStore((s) => s.ready);
 
   return (
-    <td className={`px-4 py-2 text-right ${ready ? changeColor(percent) : "text-zinc-600"}`}>
+    <td className={`px-4 py-2 text-right ${ready ? toneClass(percent) : "text-zinc-600"}`}>
       {ready ? formatSignedPercent(percent) : NOT_READY}
     </td>
   );

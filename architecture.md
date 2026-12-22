@@ -55,7 +55,7 @@ src/
 - [x] Stock list, mock feed and price store
 - [x] Market page
 - [x] Order rules and tests, Buy/Sell ticket, order history
-- [ ] Holdings
+- [x] Holdings
 - [ ] Watchlists
 - [ ] Price alerts
 - [ ] Edge cases, load testing, README and deployment

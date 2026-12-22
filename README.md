@@ -2,7 +2,7 @@
 
 A simulated stock trading web app for 10 Indian stocks. It runs entirely in the browser: there is no backend, and a mock market-data feed generates the live prices. No real money or real market data is involved.
 
-> **Status:** in development. Live prices, the Buy/Sell ticket and order history work; watchlists, holdings and alerts are not built yet.
+> **Status:** in development. Live prices, the Buy/Sell ticket, order history and holdings work; watchlists and alerts are not built yet.
 
 ## Planned features
 
