@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketFeed } from "@/market/MarketFeed";
+import { StoreSync } from "@/stores/StoreSync";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body className="min-h-screen antialiased">
         <MarketFeed />
+        <StoreSync />
         <header className="border-b border-zinc-200">
           <nav className="mx-auto flex max-w-4xl gap-6 px-4 py-3 text-sm">
             <span className="font-semibold">Trading App</span>
