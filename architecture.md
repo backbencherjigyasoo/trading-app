@@ -54,7 +54,7 @@ src/
 - [x] Money helpers and tests
 - [x] Stock list, mock feed and price store
 - [x] Market page
-- [ ] Order rules and tests, Buy/Sell ticket, order history
+- [x] Order rules and tests, Buy/Sell ticket, order history
 - [ ] Holdings
 - [ ] Watchlists
 - [ ] Price alerts

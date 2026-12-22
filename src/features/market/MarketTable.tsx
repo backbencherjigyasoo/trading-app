@@ -1,5 +1,5 @@
 import { SYMBOLS } from "@/market/stocks";
-import { ChangeCell, ChangePercentCell, LtpCell } from "./PriceCells";
+import { MarketRow } from "./MarketRow";
 
 export function MarketTable() {
   return (
@@ -11,16 +11,12 @@ export function MarketTable() {
             <th scope="col" className="px-4 py-2 text-right font-medium">LTP</th>
             <th scope="col" className="px-4 py-2 text-right font-medium">Change</th>
             <th scope="col" className="px-4 py-2 text-right font-medium">Change %</th>
+            <th scope="col" className="px-4 py-2 text-right font-medium">Trade</th>
           </tr>
         </thead>
         <tbody>
           {SYMBOLS.map((symbol) => (
-            <tr key={symbol} className="border-t border-zinc-200">
-              <th scope="row" className="px-4 py-2 text-left font-medium">{symbol}</th>
-              <LtpCell symbol={symbol} />
-              <ChangeCell symbol={symbol} />
-              <ChangePercentCell symbol={symbol} />
-            </tr>
+            <MarketRow key={symbol} symbol={symbol} />
           ))}
         </tbody>
       </table>
