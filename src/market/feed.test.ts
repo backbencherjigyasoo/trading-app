@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createFeed } from "./feed";
 import { nextPrice, PRICE_STEP } from "./nextPrice";
-import type { Quote } from "./quote";
+import { initialQuotes, type Quote } from "./quote";
 
 describe("nextPrice", () => {
   it("stays on the price step and inside the daily band", () => {
@@ -17,6 +17,23 @@ describe("nextPrice", () => {
 });
 
 describe("createFeed", () => {
+  it("carries on from the quotes it is given", () => {
+    vi.useFakeTimers();
+    const startingQuotes = initialQuotes();
+    for (const quote of Object.values(startingQuotes)) quote.ltp += 100; // 100 paise above start
+    const ticks: Quote[] = [];
+    const feed = createFeed({ onTicks: (batch) => ticks.push(...batch), ticksPerSecond: 100, startingQuotes });
+    feed.start();
+    vi.advanceTimersByTime(1000);
+    feed.stop();
+
+    expect(ticks.length).toBeGreaterThan(0);
+    // Each stock moves a little per tick, so it stays near the given price, not the original.
+    for (const tick of ticks.slice(0, 5)) {
+      expect(Math.abs(tick.ltp - startingQuotes[tick.symbol].ltp)).toBeLessThan(500);
+    }
+  });
+
   afterEach(() => vi.useRealTimers());
 
   function countTicks(ticksPerSecond: number, ms: number) {

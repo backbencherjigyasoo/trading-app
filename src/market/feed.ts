@@ -1,5 +1,5 @@
 import { nextPrice } from "./nextPrice";
-import { initialQuotes, type Quote } from "./quote";
+import { initialQuotes, type Quote, type Quotes } from "./quote";
 import { SYMBOLS } from "./stocks";
 
 export const DEFAULT_TICKS_PER_SECOND = 10;
@@ -9,6 +9,8 @@ const BATCH_MS = 100;
 interface FeedOptions {
   onTicks: (ticks: Quote[]) => void;
   ticksPerSecond?: number;
+  /** Where prices start from, e.g. the last prices saved before a reload. */
+  startingQuotes?: Quotes;
   random?: () => number;
 }
 
@@ -16,9 +18,10 @@ interface FeedOptions {
 export function createFeed({
   onTicks,
   ticksPerSecond = DEFAULT_TICKS_PER_SECOND,
+  startingQuotes = initialQuotes(),
   random = Math.random,
 }: FeedOptions) {
-  const quotes = initialQuotes();
+  const quotes = { ...startingQuotes };
   let rate = ticksPerSecond;
   let due = 0; // carries fractions of a tick between batches
   let timer: ReturnType<typeof setInterval> | undefined;

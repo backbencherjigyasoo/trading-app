@@ -21,24 +21,29 @@ function changeColor(change: number) {
   return "text-zinc-600";
 }
 
+const NOT_READY = "—";
+
 export function LtpCell({ symbol }: { symbol: StockSymbol }) {
   const ltp = usePriceStore((s) => s.quotes[symbol].ltp);
+  const ready = usePriceStore((s) => s.ready);
   const cellRef = useRef<HTMLTableCellElement>(null);
   const previous = useRef(ltp);
 
   useEffect(() => {
     if (ltp === previous.current) return;
-    const color = ltp > previous.current ? UP_FLASH : DOWN_FLASH;
+    const direction = ltp > previous.current ? UP_FLASH : DOWN_FLASH;
     previous.current = ltp;
+    // Loading saved prices after a reload is not a price move, so there is nothing to flash.
+    if (usePriceStore.getState().source === "load") return;
     cellRef.current?.animate(
-      [{ backgroundColor: color }, { backgroundColor: "transparent" }],
+      [{ backgroundColor: direction }, { backgroundColor: "transparent" }],
       500,
     );
   }, [ltp]);
 
   return (
     <td ref={cellRef} className="px-4 py-2 text-right">
-      {formatPaise(ltp)}
+      {ready ? formatPaise(ltp) : NOT_READY}
     </td>
   );
 }
@@ -47,10 +52,11 @@ export function ChangeCell({ symbol }: { symbol: StockSymbol }) {
   const change = usePriceStore(
     (s) => s.quotes[symbol].ltp - s.quotes[symbol].prevClose,
   );
+  const ready = usePriceStore((s) => s.ready);
 
   return (
-    <td className={`px-4 py-2 text-right ${changeColor(change)}`}>
-      {formatSignedPaise(change)}
+    <td className={`px-4 py-2 text-right ${ready ? changeColor(change) : "text-zinc-600"}`}>
+      {ready ? formatSignedPaise(change) : NOT_READY}
     </td>
   );
 }
@@ -59,10 +65,11 @@ export function ChangePercentCell({ symbol }: { symbol: StockSymbol }) {
   const percent = usePriceStore((s) =>
     percentChange(s.quotes[symbol].ltp, s.quotes[symbol].prevClose),
   );
+  const ready = usePriceStore((s) => s.ready);
 
   return (
-    <td className={`px-4 py-2 text-right ${changeColor(percent)}`}>
-      {formatSignedPercent(percent)}
+    <td className={`px-4 py-2 text-right ${ready ? changeColor(percent) : "text-zinc-600"}`}>
+      {ready ? formatSignedPercent(percent) : NOT_READY}
     </td>
   );
 }

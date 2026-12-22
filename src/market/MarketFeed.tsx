@@ -5,7 +5,10 @@ import type { FeedCommand } from "./feed.worker";
 import { useFeedSettings } from "./feedSettings";
 import { usePriceStore } from "./priceStore";
 import type { Quote } from "./quote";
+import { loadQuotes, saveQuotes } from "./savedQuotes";
 import type { StockSymbol } from "./stocks";
+
+const SAVE_EVERY_MS = 1000;
 
 /** Connects the feed worker to the price store. Mounted once, in the root layout. */
 export function MarketFeed() {
@@ -13,6 +16,10 @@ export function MarketFeed() {
   const ticksPerSecond = useFeedSettings((s) => s.ticksPerSecond);
 
   useEffect(() => {
+    // Carry on from the prices saved before the last reload or close.
+    const quotes = loadQuotes(window.localStorage);
+    usePriceStore.getState().loadQuotes(Object.values(quotes));
+
     const worker = new Worker(new URL("./feed.worker.ts", import.meta.url));
     // Only the newest quote per stock is kept until the next frame.
     const pending = new Map<StockSymbol, Quote>();
@@ -25,12 +32,29 @@ export function MarketFeed() {
     }
 
     worker.onmessage = ({ data }: MessageEvent<Quote[]>) => {
-      for (const tick of data) pending.set(tick.symbol, tick);
+      for (const tick of data) {
+        pending.set(tick.symbol, tick);
+        quotes[tick.symbol] = tick; // kept up to date even when the tab is hidden
+      }
       frame ??= requestAnimationFrame(flush);
     };
     workerRef.current = worker;
 
+    const start: FeedCommand = {
+      type: "start",
+      quotes,
+      ticksPerSecond: useFeedSettings.getState().ticksPerSecond,
+    };
+    worker.postMessage(start);
+
+    const save = () => saveQuotes(window.localStorage, quotes);
+    const saveTimer = setInterval(save, SAVE_EVERY_MS);
+    window.addEventListener("pagehide", save);
+
     return () => {
+      save();
+      clearInterval(saveTimer);
+      window.removeEventListener("pagehide", save);
       worker.terminate();
       if (frame !== undefined) cancelAnimationFrame(frame);
     };
