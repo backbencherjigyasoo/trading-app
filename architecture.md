@@ -46,7 +46,7 @@ src/
 - Each price cell subscribes only to its own value.
 - The screen updates at most once per frame; alerts check every tick.
 - Saved data lives in `localStorage` and syncs across tabs.
-- The feed runs in one tab first. Sharing it across tabs comes later.
+- Each tab runs its own feed. Sharing one feed across tabs is a possible next step.
 
 ## Build steps
 
