@@ -13,10 +13,7 @@ export function MarketRow({ symbol }: { symbol: StockSymbol }) {
       <button
         type="button"
         aria-label={`${label} ${symbol}`}
-        onClick={(event) => {
-          event.stopPropagation(); // don't also trigger the row click
-          openTicket(symbol, side);
-        }}
+        onClick={() => openTicket(symbol, side)}
         className={`rounded px-2 py-1 text-xs font-semibold text-white ${color}`}
       >
         {side === "BUY" ? "B" : "S"}
@@ -25,10 +22,7 @@ export function MarketRow({ symbol }: { symbol: StockSymbol }) {
   }
 
   return (
-    <tr
-      onClick={() => openTicket(symbol)}
-      className="cursor-pointer border-t border-zinc-200 hover:bg-zinc-50"
-    >
+    <tr className="border-t border-zinc-200 hover:bg-zinc-50">
       <th scope="row" className="px-4 py-2 text-left font-medium">
         {symbol}
       </th>
