@@ -22,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav className="mx-auto flex max-w-4xl gap-6 px-4 py-3 text-sm">
             <span className="font-semibold">Trading App</span>
             <Link href="/market">Market</Link>
+            <Link href="/watchlists">Watchlists</Link>
             <Link href="/holdings">Holdings</Link>
             <Link href="/orders">Orders</Link>
             <WalletBalance />
