@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { formatPaise } from "@/domain/money";
+import { formatDateTime } from "@/lib/formatDateTime";
 import { usePortfolioStore } from "@/stores/portfolioStore";
 import { usePortfolioHydrated } from "@/stores/usePortfolioHydrated";
-import { orderTime } from "./OrderHistory";
 
 export function OrderConfirmation({ id }: { id: string }) {
   const order = usePortfolioStore((s) => s.orders.find((o) => o.id === id));
@@ -29,7 +29,7 @@ export function OrderConfirmation({ id }: { id: string }) {
     ["Quantity", String(order.quantity)],
     ["Price", formatPaise(order.price)],
     ["Order value", formatPaise(order.value)],
-    ["Placed at", orderTime.format(order.placedAt)],
+    ["Placed at", formatDateTime(order.placedAt)],
   ];
 
   return (

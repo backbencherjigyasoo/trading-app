@@ -57,6 +57,6 @@ src/
 - [x] Order rules and tests, Buy/Sell ticket, order history
 - [x] Holdings
 - [x] Watchlists
-- [ ] Price alerts
+- [x] Price alerts
 - [ ] Edge cases, load testing, README and deployment
 - [ ] Walkthrough video

@@ -5,6 +5,7 @@ import type { FeedCommand } from "./feed.worker";
 import { useFeedSettings } from "./feedSettings";
 import { usePriceStore } from "./priceStore";
 import type { Quote } from "./quote";
+import { publishTick } from "./tickBus";
 import { loadQuotes, saveQuotes } from "./savedQuotes";
 import type { StockSymbol } from "./stocks";
 
@@ -35,6 +36,7 @@ export function MarketFeed() {
       for (const tick of data) {
         pending.set(tick.symbol, tick);
         quotes[tick.symbol] = tick; // kept up to date even when the tab is hidden
+        publishTick(tick); // every tick, for listeners like price alerts
       }
       frame ??= requestAnimationFrame(flush);
     };

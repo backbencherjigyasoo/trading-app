@@ -2,13 +2,9 @@
 
 import Link from "next/link";
 import { formatPaise } from "@/domain/money";
+import { formatDateTime } from "@/lib/formatDateTime";
 import { usePortfolioStore } from "@/stores/portfolioStore";
 import { usePortfolioHydrated } from "@/stores/usePortfolioHydrated";
-
-export const orderTime = new Intl.DateTimeFormat("en-IN", {
-  dateStyle: "medium",
-  timeStyle: "medium",
-});
 
 export function OrderHistory() {
   const orders = usePortfolioStore((s) => s.orders);
@@ -42,7 +38,7 @@ export function OrderHistory() {
             <tr key={order.id} className="border-t border-zinc-200">
               <td className="px-4 py-2">
                 <Link href={`/orders/${order.id}`} className="underline">
-                  {orderTime.format(order.placedAt)}
+                  {formatDateTime(order.placedAt)}
                 </Link>
               </td>
               <td className="px-4 py-2 font-medium">{order.symbol}</td>
