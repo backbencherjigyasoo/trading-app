@@ -4,3 +4,28 @@ body {
   background: #ffffff;
   color: #171717;
 }
+
+/* Ticket side panel: slides in from the right, and back out when closed. */
+.ticket-dialog {
+  transform: translateX(100%);
+  transition:
+    transform 200ms ease-out,
+    display 200ms allow-discrete;
+}
+
+.ticket-dialog[open] {
+  transform: translateX(0);
+}
+
+/* Where the animation starts from when the dialog opens. */
+@starting-style {
+  .ticket-dialog[open] {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-dialog {
+    transition: none;
+  }
+}
