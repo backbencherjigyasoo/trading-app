@@ -2,12 +2,12 @@
 
 A simulated stock trading web app for 10 Indian stocks. It runs entirely in the browser: there is no backend, and a mock market-data feed generates the live prices. No real money or real market data is involved.
 
-> **Status:** all five features are built. Deployed app and walkthrough video links are below once published.
+> **Status:** all five features are built and deployed.
 
 | | Link |
 | --- | --- |
 | Live app | https://grow-trade-silk.vercel.app/market |
-| Walkthrough video | _to be added_ |
+| Walkthrough video | Attached to the submission email as a zip |
 
 ## Features
 
