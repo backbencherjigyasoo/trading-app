@@ -7,7 +7,7 @@ A simulated stock trading web app for 10 Indian stocks. It runs entirely in the 
 | | Link |
 | --- | --- |
 | Live app | https://grow-trade-silk.vercel.app/market |
-| Walkthrough video | https://drive.google.com/drive/folders/14Pc586X-UhkpCGsonwfIqOC8RYVIX8gQ |
+| Walkthrough video | https://drive.google.com/file/d/1cE_Haui6pYuKeEsOG11vknniP6U7w7aB/view?usp=drive_link |
 
 ## Features
 
